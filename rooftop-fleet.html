@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooftop Fleet — SolarGrid AI | Bhubaneswar 10 Prosumer Telemetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-body">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="header-nav" id="topNav">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link" aria-label="SolarGrid AI Home">
+        <div class="logo-symbol">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="6" stroke="#38BDF8" stroke-width="2.5"/>
+            <path d="M16 3V7M16 25V29M3 16H7M25 16H29M6.8 6.8L9.6 9.6M22.4 22.4L25.2 25.2M6.8 25.2L9.6 22.4M22.4 9.6L25.2 6.8" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 16L14 20L22 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SolarGrid <span class="brand-accent">AI</span></span>
+          <span class="brand-sub">Bhubaneswar Feeder DT-08 &bull; Cluster A</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="solar-forecast.html" class="nav-link">Solar Forecast</a>
+        <a href="grid-monitoring.html" class="nav-link">Grid Monitoring</a>
+        <a href="rooftop-fleet.html" class="nav-link active">Rooftop Fleet</a>
+        <a href="smart-recommendations.html" class="nav-link">Smart Recommendations</a>
+        <a href="about.html" class="nav-link">About Project</a>
+      </nav>
+
+      <!-- Nav Actions & Controls -->
+      <div class="nav-actions">
+        <div class="badge-simulated" title="All telemetry and load flows are simulated for prototype validation">
+          <span class="pulse-dot"></span>
+          <span>Simulation Data</span>
+        </div>
+
+        <div class="nav-date-wrap">
+          <label for="simDatePicker" class="sr-only">Simulation Date</label>
+          <input type="date" id="simDatePicker" class="nav-date-input" value="2026-11-30" title="Change date to view deterministic simulated scenarios">
+        </div>
+
+        <button type="button" class="btn-demo-mode" id="demoStoryBtn" title="Launch Hackathon Demo Tour">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Demo Story</span>
+        </button>
+
+        <button type="button" class="btn-alert-bell" id="notifBellBtn" aria-label="View Feeder Alerts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="alert-count-pill">3</span>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="mobile-drawer-header">
+      <span class="fw-bold">SolarGrid AI Menu</span>
+      <button class="btn-close-drawer" id="closeMobileNav">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+      <a href="solar-forecast.html" class="mobile-nav-link">Solar Forecast</a>
+      <a href="grid-monitoring.html" class="mobile-nav-link">Grid Monitoring</a>
+      <a href="rooftop-fleet.html" class="mobile-nav-link active">Rooftop Fleet</a>
+      <a href="smart-recommendations.html" class="mobile-nav-link">Smart Recommendations</a>
+      <a href="about.html" class="mobile-nav-link">About Project</a>
+    </div>
+  </div>
+
+  <!-- Notification Drawer -->
+  <aside class="alert-drawer" id="notifDrawer" aria-label="Alerts Log">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <h3>Feeder Stability Warnings</h3>
+      </div>
+      <button type="button" class="btn-close-drawer" id="closeNotifDrawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="alert-item alert-item-critical">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-critical">Critical Overvoltage</span>
+          <span class="alert-time">12:00 PM IST</span>
+        </div>
+        <p class="alert-msg">Peak feeder voltage reached <strong>244.5 V</strong> at R-04 Nayapalli (exceeds statutory 243.8 V limit by +0.7 V).</p>
+      </div>
+      <div class="alert-item alert-item-warning">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-warning">Reverse Power Injection</span>
+          <span class="alert-time">11:30 AM IST</span>
+        </div>
+        <p class="alert-msg">Cluster midday net solar backfeed reached <strong>39.7 kW</strong> across Feeder DT-08.</p>
+      </div>
+      <div class="alert-item alert-item-info">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-info">BESS Ready</span>
+          <span class="alert-time">11:00 AM IST</span>
+        </div>
+        <p class="alert-msg">25 kW / 60 kWh community battery storage armed for solar soak dispatch.</p>
+      </div>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="notifBackdrop"></div>
+
+  <!-- Main Container -->
+  <main class="page-container">
+
+    <!-- Section Header -->
+    <div class="dashboard-section-header">
+      <div>
+        <span class="eyebrow">10 Prosumer Rooftop Telemetry &bull; Bhubaneswar Cluster A</span>
+        <h1 class="page-title">Rooftop Solar Fleet</h1>
+        <p class="page-subtitle">
+          Individual prosumer generation, consumption, daytime grid export, and terminal feeder voltages across Patia, Nayapalli, and Chandrasekharpur.
+        </p>
+      </div>
+      <div class="header-status-badge">
+        <span class="badge-chip badge-chip-success">57.0 kW Fleet Installed</span>
+      </div>
+    </div>
+
+    <!-- Filter & Search Toolbar Card -->
+    <div class="card p-3 mb-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        
+        <!-- Filter Pills -->
+        <div class="filter-pills-group">
+          <button class="filter-pill active" data-filter="all">All (10)</button>
+          <button class="filter-pill" data-filter="Warning">Warning (4)</button>
+          <button class="filter-pill" data-filter="Watch">Watch (2)</button>
+          <button class="filter-pill" data-filter="Normal">Normal (4)</button>
+        </div>
+
+        <!-- Live Search -->
+        <div class="search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="fleetSearchInput" class="form-control form-control-sm" placeholder="Search by ID, prosumer, locality, inverter...">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Rooftop Fleet Table Card -->
+    <div class="card p-0 mb-4 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0" id="rooftopTable">
+          <thead class="table-light">
+            <tr>
+              <th class="sortable-th" data-sort="id">ID &varr;</th>
+              <th class="sortable-th" data-sort="owner">Prosumer &amp; Locality &varr;</th>
+              <th class="sortable-th text-end" data-sort="capacity">Capacity &varr;</th>
+              <th class="sortable-th text-end" data-sort="generation">Daily Solar &varr;</th>
+              <th class="sortable-th text-end" data-sort="consumption">Consumption &varr;</th>
+              <th class="sortable-th text-end" data-sort="export">Grid Export &varr;</th>
+              <th class="sortable-th" data-sort="distanceM">Feeder Distance &varr;</th>
+              <th class="sortable-th text-end" data-sort="voltage">Voltage &varr;</th>
+              <th>Status</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="rooftopTableBody">
+            <!-- Populated dynamically via js/rooftop-fleet.js -->
+          </tbody>
+        </table>
+      </div>
+      <div class="p-3 bg-light border-top d-flex justify-content-between align-items-center text-muted small">
+        <span>Click any row or "Details" button to inspect inverter model and Volt-VAR droop telemetry.</span>
+        <span>Totals: 57.0 kW Capacity &bull; 330.90 kWh Generation &bull; 181.61 kWh Daytime Export</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Rooftop Technical Details Modal -->
+  <div class="modal fade" id="rooftopDetailModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="rooftopModalTitle">Rooftop Details</h5>
+          <button type="button" class="btn-close btn-close-modal" id="closeRooftopModal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="rooftopModalBody">
+          <!-- Populated dynamically via rooftop-fleet.js -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-secondary btn-close-modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade" id="modalBackdrop"></div>
+
+  <!-- Sticky Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <strong>SolarGrid AI</strong> &bull; Rooftop Solar Forecast &amp; Grid Injection Variability Management System
+        <div class="footer-sub">Bhubaneswar Urban Clusters (Feeder DT-08, Patia / Chandrasekharpur / Nayapalli) &bull; TechXpress Hackathon Prototype</div>
+      </div>
+      <div class="footer-right">
+        <span class="footer-badge">Honesty Rule: 100% Simulated Physics Data</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/rooftop-fleet.js"></script>
+</body>
+</html>

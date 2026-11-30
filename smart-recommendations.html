@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Recommendations — SolarGrid AI | Feeder Stability Dispatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-body">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="header-nav" id="topNav">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link" aria-label="SolarGrid AI Home">
+        <div class="logo-symbol">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="6" stroke="#38BDF8" stroke-width="2.5"/>
+            <path d="M16 3V7M16 25V29M3 16H7M25 16H29M6.8 6.8L9.6 9.6M22.4 22.4L25.2 25.2M6.8 25.2L9.6 22.4M22.4 9.6L25.2 6.8" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 16L14 20L22 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SolarGrid <span class="brand-accent">AI</span></span>
+          <span class="brand-sub">Bhubaneswar Feeder DT-08 &bull; Cluster A</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="solar-forecast.html" class="nav-link">Solar Forecast</a>
+        <a href="grid-monitoring.html" class="nav-link">Grid Monitoring</a>
+        <a href="rooftop-fleet.html" class="nav-link">Rooftop Fleet</a>
+        <a href="smart-recommendations.html" class="nav-link active">Smart Recommendations</a>
+        <a href="about.html" class="nav-link">About Project</a>
+      </nav>
+
+      <!-- Nav Actions & Controls -->
+      <div class="nav-actions">
+        <div class="badge-simulated" title="All telemetry and load flows are simulated for prototype validation">
+          <span class="pulse-dot"></span>
+          <span>Simulation Data</span>
+        </div>
+
+        <div class="nav-date-wrap">
+          <label for="simDatePicker" class="sr-only">Simulation Date</label>
+          <input type="date" id="simDatePicker" class="nav-date-input" value="2026-11-30" title="Change date to view deterministic simulated scenarios">
+        </div>
+
+        <button type="button" class="btn-demo-mode" id="demoStoryBtn" title="Launch Hackathon Demo Tour">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Demo Story</span>
+        </button>
+
+        <button type="button" class="btn-alert-bell" id="notifBellBtn" aria-label="View Feeder Alerts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="alert-count-pill">3</span>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="mobile-drawer-header">
+      <span class="fw-bold">SolarGrid AI Menu</span>
+      <button class="btn-close-drawer" id="closeMobileNav">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+      <a href="solar-forecast.html" class="mobile-nav-link">Solar Forecast</a>
+      <a href="grid-monitoring.html" class="mobile-nav-link">Grid Monitoring</a>
+      <a href="rooftop-fleet.html" class="mobile-nav-link">Rooftop Fleet</a>
+      <a href="smart-recommendations.html" class="mobile-nav-link active">Smart Recommendations</a>
+      <a href="about.html" class="mobile-nav-link">About Project</a>
+    </div>
+  </div>
+
+  <!-- Notification Drawer -->
+  <aside class="alert-drawer" id="notifDrawer" aria-label="Alerts Log">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <h3>Feeder Stability Warnings</h3>
+      </div>
+      <button type="button" class="btn-close-drawer" id="closeNotifDrawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="alert-item alert-item-critical">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-critical">Critical Overvoltage</span>
+          <span class="alert-time">12:00 PM IST</span>
+        </div>
+        <p class="alert-msg">Peak feeder voltage reached <strong>244.5 V</strong> at R-04 Nayapalli (exceeds statutory 243.8 V limit by +0.7 V).</p>
+      </div>
+      <div class="alert-item alert-item-warning">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-warning">Reverse Power Injection</span>
+          <span class="alert-time">11:30 AM IST</span>
+        </div>
+        <p class="alert-msg">Cluster midday net solar backfeed reached <strong>39.7 kW</strong> across Feeder DT-08.</p>
+      </div>
+      <div class="alert-item alert-item-info">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-info">BESS Ready</span>
+          <span class="alert-time">11:00 AM IST</span>
+        </div>
+        <p class="alert-msg">25 kW / 60 kWh community battery storage armed for solar soak dispatch.</p>
+      </div>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="notifBackdrop"></div>
+
+  <!-- Main Container -->
+  <main class="page-container">
+
+    <!-- Section Header -->
+    <div class="dashboard-section-header">
+      <div>
+        <span class="eyebrow">Autonomous Stability Interventions &bull; IEEE 1547 &amp; CEA Compliant</span>
+        <h1 class="page-title">Smart Grid Mitigations</h1>
+        <p class="page-subtitle">
+          Intelligent physics-based control recommendations to eliminate feeder overvoltage and maintain grid power quality.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-success" id="btnApplyAllMitigations">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Apply All Mitigations (Simulate)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Feeder Health Summary Card -->
+    <div class="card p-4 mb-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <span class="eyebrow">Feeder DT-08 Stability State</span>
+          <h3 class="mb-1" id="feederHealthDesc">
+            Feeder terminal voltage peaks at 244.5 V at 12:00 PM without mitigation. Reverse power flow causes line swell.
+          </h3>
+          <small class="text-muted">Central Electricity Authority (CEA) upper limit: 243.8 V (+6% of 230 V nominal)</small>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end">
+            <small class="text-muted d-block">Feeder Voltage</small>
+            <strong class="fs-2 text-danger" id="feederHealthVoltage">244.5 V</strong>
+          </div>
+          <span class="status-chip status-critical" id="feederHealthBadge">
+            <span>●</span> Overvoltage Risk Active (+0.7 V)
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations Grid Container (Populated via js/smart-recommendations.js) -->
+    <div class="recommendations-container" id="recommendationsContainer">
+      <!-- Generated dynamically -->
+    </div>
+
+  </main>
+
+  <!-- Sticky Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <strong>SolarGrid AI</strong> &bull; Rooftop Solar Forecast &amp; Grid Injection Variability Management System
+        <div class="footer-sub">Bhubaneswar Urban Clusters (Feeder DT-08, Patia / Chandrasekharpur / Nayapalli) &bull; TechXpress Hackathon Prototype</div>
+      </div>
+      <div class="footer-right">
+        <span class="footer-badge">Honesty Rule: 100% Simulated Physics Data</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/smart-recommendations.js"></script>
+</body>
+</html>

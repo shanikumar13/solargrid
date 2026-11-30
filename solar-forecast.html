@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Forecast — SolarGrid AI | Bhubaneswar Urban Feeder DT-08</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-body">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="header-nav" id="topNav">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link" aria-label="SolarGrid AI Home">
+        <div class="logo-symbol">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="6" stroke="#38BDF8" stroke-width="2.5"/>
+            <path d="M16 3V7M16 25V29M3 16H7M25 16H29M6.8 6.8L9.6 9.6M22.4 22.4L25.2 25.2M6.8 25.2L9.6 22.4M22.4 9.6L25.2 6.8" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 16L14 20L22 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SolarGrid <span class="brand-accent">AI</span></span>
+          <span class="brand-sub">Bhubaneswar Feeder DT-08 &bull; Cluster A</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="solar-forecast.html" class="nav-link active">Solar Forecast</a>
+        <a href="grid-monitoring.html" class="nav-link">Grid Monitoring</a>
+        <a href="rooftop-fleet.html" class="nav-link">Rooftop Fleet</a>
+        <a href="smart-recommendations.html" class="nav-link">Smart Recommendations</a>
+        <a href="about.html" class="nav-link">About Project</a>
+      </nav>
+
+      <!-- Nav Actions & Controls -->
+      <div class="nav-actions">
+        <div class="badge-simulated" title="All telemetry and load flows are simulated for prototype validation">
+          <span class="pulse-dot"></span>
+          <span>Simulation Data</span>
+        </div>
+
+        <div class="nav-date-wrap">
+          <label for="simDatePicker" class="sr-only">Simulation Date</label>
+          <input type="date" id="simDatePicker" class="nav-date-input" value="2026-11-30" title="Change date to view deterministic simulated scenarios">
+        </div>
+
+        <button type="button" class="btn-demo-mode" id="demoStoryBtn" title="Launch Hackathon Demo Tour">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Demo Story</span>
+        </button>
+
+        <button type="button" class="btn-alert-bell" id="notifBellBtn" aria-label="View Feeder Alerts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="alert-count-pill">3</span>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="mobile-drawer-header">
+      <span class="fw-bold">SolarGrid AI Menu</span>
+      <button class="btn-close-drawer" id="closeMobileNav">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+      <a href="solar-forecast.html" class="mobile-nav-link active">Solar Forecast</a>
+      <a href="grid-monitoring.html" class="mobile-nav-link">Grid Monitoring</a>
+      <a href="rooftop-fleet.html" class="mobile-nav-link">Rooftop Fleet</a>
+      <a href="smart-recommendations.html" class="mobile-nav-link">Smart Recommendations</a>
+      <a href="about.html" class="mobile-nav-link">About Project</a>
+    </div>
+  </div>
+
+  <!-- Notification Drawer -->
+  <aside class="alert-drawer" id="notifDrawer" aria-label="Alerts Log">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <h3>Feeder Stability Warnings</h3>
+      </div>
+      <button type="button" class="btn-close-drawer" id="closeNotifDrawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="alert-item alert-item-critical">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-critical">Critical Overvoltage</span>
+          <span class="alert-time">12:00 PM IST</span>
+        </div>
+        <p class="alert-msg">Peak feeder voltage reached <strong>244.5 V</strong> at R-04 Nayapalli (exceeds statutory 243.8 V limit by +0.7 V).</p>
+      </div>
+      <div class="alert-item alert-item-warning">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-warning">Reverse Power Injection</span>
+          <span class="alert-time">11:30 AM IST</span>
+        </div>
+        <p class="alert-msg">Cluster midday net solar backfeed reached <strong>39.7 kW</strong> across Feeder DT-08.</p>
+      </div>
+      <div class="alert-item alert-item-info">
+        <div class="alert-title-row">
+          <span class="badge-chip badge-chip-info">BESS Ready</span>
+          <span class="alert-time">11:00 AM IST</span>
+        </div>
+        <p class="alert-msg">25 kW / 60 kWh community battery storage armed for solar soak dispatch.</p>
+      </div>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="notifBackdrop"></div>
+
+  <!-- Main Container -->
+  <main class="page-container">
+
+    <!-- Section Header -->
+    <div class="dashboard-section-header">
+      <div>
+        <span class="eyebrow">Physics-Informed Predictive Modeling &bull; Simulated Telemetry</span>
+        <h1 class="page-title">Solar Generation &amp; Forecast</h1>
+        <p class="page-subtitle">
+          Comparing 24-hour actual simulated generation with machine-learning forecasts and 95% confidence bounds across Bhubaneswar Urban Cluster A.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btnRunForecast">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>Run Solar Forecast</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Weather & Sunlight Conditions Strip -->
+    <section class="card p-3 mb-4">
+      <div class="weather-strip-grid">
+        <div class="weather-item">
+          <div class="weather-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </div>
+          <div>
+            <span class="weather-label">Sunlight / Weather</span>
+            <div class="weather-val" id="weatherCondition">Clear Sky / Strong Insolation</div>
+          </div>
+        </div>
+
+        <div class="weather-item">
+          <div class="weather-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <span class="weather-label">Global Horiz. Irradiance (GHI)</span>
+            <div class="weather-val fw-bold" id="weatherGHI">825 W/m² (Peak Noon)</div>
+          </div>
+        </div>
+
+        <div class="weather-item">
+          <div class="weather-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+          </div>
+          <div>
+            <span class="weather-label">Ambient / Cell Temp</span>
+            <div class="weather-val" id="weatherTemp">32.4 °C / 46.8 °C</div>
+          </div>
+        </div>
+
+        <div class="weather-item">
+          <div class="weather-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </div>
+          <div>
+            <span class="weather-label">Cloud Cover / Wind</span>
+            <div class="weather-val"><span id="weatherCloud">14%</span> &bull; <span id="weatherWind">11.2 km/h</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forecast Execution Result Box (Initially Hidden, appears on click) -->
+    <div class="card p-4 mb-4 border-success d-none" id="forecastResultBox">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="status-chip status-normal"><span>●</span> Model Converged</span>
+          <h3 class="mb-0 fs-5">Solar Forecast Calculation Results (24-Hour Horizon)</h3>
+        </div>
+        <span class="badge bg-light text-dark border">Ensemble LSTM + XGBoost</span>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <div class="p-3 bg-light rounded-3 border">
+            <small class="text-muted d-block">Forecast Daily Energy</small>
+            <strong class="fs-4 text-primary">331.40 kWh</strong>
+            <small class="text-success d-block">+0.15% vs Simulated</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 bg-light rounded-3 border">
+            <small class="text-muted d-block">Peak Generation Output</small>
+            <strong class="fs-4 text-success">54.80 kW</strong>
+            <small class="text-muted d-block">Occurring at 12:30 IST</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 bg-light rounded-3 border">
+            <small class="text-muted d-block">Model Accuracy (MAPE)</small>
+            <strong class="fs-4 text-success">3.42%</strong>
+            <small class="text-muted d-block">Mean Absolute Error</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 bg-light rounded-3 border">
+            <small class="text-muted d-block">Root Mean Square Error</small>
+            <strong class="fs-4 text-dark">1.18 kW</strong>
+            <small class="text-muted d-block">High confidence band</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Forecast Chart Card -->
+    <div class="card p-4 mb-4">
+      <div class="chart-header-row mb-3">
+        <div>
+          <span class="eyebrow">Cluster Aggregate Profile (57 kW Installed)</span>
+          <h2 class="card-title">24-Hour Solar Generation &amp; Forecast Curve</h2>
+        </div>
+        
+        <!-- Interactive Curve Toggles -->
+        <div class="chart-toggles-wrap">
+          <label class="chart-toggle-lbl">
+            <input type="checkbox" id="toggleActual" checked>
+            <span class="toggle-dot dot-green"></span> Actual Solar
+          </label>
+          <label class="chart-toggle-lbl">
+            <input type="checkbox" id="toggleForecast" checked>
+            <span class="toggle-dot dot-blue"></span> ML Forecast
+          </label>
+          <label class="chart-toggle-lbl">
+            <input type="checkbox" id="toggleConfidence" checked>
+            <span class="toggle-dot dot-cyan"></span> 95% Confidence Band
+          </label>
+          <label class="chart-toggle-lbl">
+            <input type="checkbox" id="toggleLoad" checked>
+            <span class="toggle-dot dot-gray"></span> Cluster Load
+          </label>
+        </div>
+      </div>
+
+      <!-- Chart Canvas -->
+      <div class="chart-container" style="height: 420px; position: relative;">
+        <canvas id="solarForecastChart"></canvas>
+      </div>
+
+      <div class="chart-caption-row mt-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge-chip badge-chip-info">Simulated Prototype Model</span>
+          <small class="text-muted">Data reconciled deterministically: 330.90 kWh total daily solar generation across all 10 prosumers.</small>
+        </div>
+        <small class="text-muted">Bhubaneswar Urban Feeder DT-08</small>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Sticky Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <strong>SolarGrid AI</strong> &bull; Rooftop Solar Forecast &amp; Grid Injection Variability Management System
+        <div class="footer-sub">Bhubaneswar Urban Clusters (Feeder DT-08, Patia / Chandrasekharpur / Nayapalli) &bull; TechXpress Hackathon Prototype</div>
+      </div>
+      <div class="footer-right">
+        <span class="footer-badge">Honesty Rule: 100% Simulated Physics Data</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/solar-forecast.js"></script>
+</body>
+</html>
