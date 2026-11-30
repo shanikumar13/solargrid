@@ -1,5 +1,5 @@
-﻿/* ==========================================================================
-   SolarGrid AI â€” Commercial-Grade Energy Systems Design System
+/* ==========================================================================
+   SolarGrid AI — Simulation-Based Energy Systems Design System
    Color Tokens: Clean Light BG (#F6F9FC), Card BG (#FFFFFF), Navy (#0B1F3A),
    Solar Green (#16A34A), Forecast Sky (#38BDF8), Watch Amber (#F59E0B),
    Critical Red (#DC2626).
@@ -691,9 +691,11 @@ input:focus-visible {
   gap: 1.25rem;
   width: 100%;
   min-width: 0;
+  align-items: stretch;
 }
 .kpi-card {
   min-width: 0;
+  height: 100%;
 }
 
 .kpi-card {
@@ -768,17 +770,21 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
   border-top: 1px solid var(--border-light);
   padding-top: 0.65rem;
   font-size: 0.72rem;
+  margin-top: auto;
 }
 
 .kpi-subtext {
   color: var(--navy-500);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.35;
+  word-break: normal;
 }
 
 /* ==========================================================================

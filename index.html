@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SolarGrid AI — Rooftop Solar Forecast & Grid Injection Variability Management</title>
-  <meta name="description" content="Commercial-grade prototype for rooftop solar forecasting, feeder voltage-rise risk detection, and grid injection management for Bhubaneswar Urban Clusters.">
+  <meta name="description" content="Simulation-based prototype for rooftop solar forecasting, feeder voltage-rise risk detection, and grid injection management for Bhubaneswar Urban Clusters.">
   
   <!-- Inter Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,7 +172,7 @@
           <span class="voltage-highlight" id="bannerVoltageDisplay">244.5 V</span> at 12:00 PM (Statutory Limit: 243.8 V).
         </div>
         <p class="incident-details">
-          Excess solar backfeed (181.61 kWh total export) is causing voltage swelling across Phase R and Phase Y on Chandrasekharpur & Nayapalli laterals. 
+          Excess solar backfeed (181.61 kWh total export) is causing voltage swelling across Phase R and Phase Y on Chandrasekharpur & Nayapalli laterals (Duration above limit: <span id="bannerDurationText">3 Hours, 11:00 AM &ndash; 01:00 PM</span>). 
           Inverter trip risk is elevated on 4 prosumer rooftops.
         </p>
       </div>
@@ -321,7 +321,7 @@
             </div>
             <h2 class="panel-title" id="forecastHeading">Hourly Solar Generation & Predictive Forecast</h2>
             <p class="panel-desc">
-              Compares simulated real-time PV generation against a GHI machine learning forecast with 95% confidence intervals.
+              Compares simulated real-time PV generation against a GHI-based predictive model with 95% confidence intervals.
             </p>
           </div>
           <div class="panel-controls">
@@ -351,8 +351,8 @@
             </div>
           </div>
           <div class="met-item">
-            <div class="met-icon text-blue">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <div class="met-icon text-amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
             </div>
             <div class="met-info">
               <span class="met-label">Solar GHI (Simulated)</span>
@@ -389,7 +389,7 @@
             <div class="forecast-grid-metrics">
               <div class="fc-stat">
                 <span class="fc-stat-label">Predicted Day Generation</span>
-                <strong class="fc-stat-val text-green" id="fcGenVal">334.20 kWh</strong>
+                <strong class="fc-stat-val text-green" id="fcGenVal">Forecast total: 334.20 kWh</strong>
                 <span class="fc-stat-note">+1.0% vs baseline</span>
               </div>
               <div class="fc-stat">
@@ -423,7 +423,7 @@
             <span class="legend-chip"><span class="legend-dot" style="background:#38BDF8; border-top: 2px dashed #0284c7;"></span> GHI Predictive Model</span>
             <span class="legend-chip"><span class="legend-box" style="background:rgba(56, 189, 248, 0.15);"></span> 95% Confidence Band</span>
           </div>
-          <span class="caption-note">Simulation Model: PV Physics (derate 0.82) &bull; Hourly sum = exactly 330.90 kWh</span>
+          <span class="caption-note">Simulation Model: PV Physics (derate 0.82) &bull; Simulated actual = exactly 330.90 kWh</span>
         </div>
       </div>
     </section>
@@ -463,8 +463,8 @@
             </div>
             <div class="stab-item">
               <span class="stab-label">Duration Above Limit</span>
-              <strong class="stab-num text-amber">3 Hours</strong>
-              <span class="stab-sub">11:00 AM &ndash; 01:00 PM</span>
+              <strong class="stab-num text-amber" id="stabDurationNum">3 Hours</strong>
+              <span class="stab-sub" id="stabDurationRange">11:00 AM &ndash; 01:00 PM</span>
             </div>
             <div class="stab-item">
               <span class="stab-label">Max Reverse Power Injected</span>
@@ -510,6 +510,7 @@
               <span class="legend-chip"><span class="legend-dot" style="background:#16A34A; border: 2px dashed #16A34A;"></span> Mitigated Profile</span>
               <span class="legend-chip"><span class="legend-line" style="border-top: 2px dashed #DC2626;"></span> Statutory Limit (243.8 V)</span>
             </div>
+            <span class="caption-note" id="chartVoltageNote">Duration above limit: 3 Hours (11:00 AM &ndash; 01:00 PM)</span>
           </div>
         </div>
 

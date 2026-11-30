@@ -1,5 +1,5 @@
-﻿/**
- * SolarGrid AI â€” Shared Common Controller
+/**
+ * SolarGrid AI — Shared Common Controller
  * Provides shared navbar active state, simulation date persistence (localStorage),
  * toast alerts, notifications drawer, and demo story walkthrough.
  */

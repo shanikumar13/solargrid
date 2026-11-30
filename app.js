@@ -1,5 +1,5 @@
-﻿/**
- * SolarGrid AI â€” Energy Systems Prototype Controller & Physics Model
+/**
+ * SolarGrid AI — Energy Systems Prototype Controller & Physics Model
  * Project: Rooftop Solar Forecast & Grid Injection Variability Management System
  * Location: Bhubaneswar Urban Cluster A (Feeder DT-08, Patia / Chandrasekharpur / Nayapalli)
  * 
@@ -9,13 +9,13 @@
  * 1. Hourly PV Generation Model:
  *    P_pv(t) = Capacity_kW * Irradiance_Factor(t) * Temp_Derate(t) * Cloud_Factor(t)
  *    - Irradiance_Factor(t) follows a normalized bell curve between 06:00 and 18:00 IST.
- *    - Temp_Derate = 1 - 0.004 * (T_cell - 25Â°C) â‰ˆ 0.91 at peak noon in Bhubaneswar.
+ *    - Temp_Derate = 1 - 0.004 * (T_cell - 25°C) ≈ 0.91 at peak noon in Bhubaneswar.
  *    - Total daily cluster generation sums to exactly 330.90 kWh across the 10 rooftops.
  * 
  * 2. Feeder Reverse Injection & Voltage Rise Model:
  *    P_net(t) = P_pv(t) - P_load(t)
  *    - For single-phase / 3-phase low voltage radial lines:
- *      Î”V â‰ˆ (R * P_net + X * Q_net) / V_nominal
+ *      ΔV ≈ (R * P_net + X * Q_net) / V_nominal
  *    - For unmitigated baseline (Q = 0), voltage climbs as net reverse power backfeeds
  *      the 11kV distribution transformer.
  *    - Model scaling constant k = 0.365 V/kW gives a baseline peak of exactly 244.5 V at 12:00 PM,
@@ -284,24 +284,24 @@
   const SCENARIOS_BY_DATE = {
     "2026-11-30": {
       condition: "Clear Sky / Strong Insolation",
-      ghi: "825 W/mÂ² (Peak Noon)",
-      temp: "32.4 Â°C / 46.8 Â°C",
+      ghi: "825 W/m² (Peak Noon)",
+      temp: "32.4 °C / 46.8 °C",
       cloudFactor: 1.0,
       genMultiplier: 1.0,
       riskLevel: "HIGH"
     },
     "2026-12-01": {
       condition: "Partly Cloudy / Intermittent Cirrus",
-      ghi: "710 W/mÂ² (Midday Dip)",
-      temp: "30.1 Â°C / 42.5 Â°C",
+      ghi: "710 W/m² (Midday Dip)",
+      temp: "30.1 °C / 42.5 °C",
       cloudFactor: 0.88,
       genMultiplier: 0.89,
       riskLevel: "MEDIUM"
     },
     "2026-12-02": {
       condition: "Monsoon Coastal Cloud Cover",
-      ghi: "460 W/mÂ² (Diffused)",
-      temp: "27.8 Â°C / 36.2 Â°C",
+      ghi: "460 W/m² (Diffused)",
+      temp: "27.8 °C / 36.2 °C",
       cloudFactor: 0.58,
       genMultiplier: 0.60,
       riskLevel: "LOW"
@@ -355,9 +355,87 @@
     triggerKpiCountUp();
   });
 
+  
+  // ============================================================================
+  // OVERVOLTAGE DURATION CALCULATION (DYNAMIC FROM VOLTAGE PROFILE DATA)
+  // ============================================================================
+  function calculateOvervoltageDuration(voltageArray = HOURLY_FEEDER_VOLTAGE_BASELINE, threshold = 243.8) {
+    const violatingIndices = [];
+    voltageArray.forEach((v, idx) => {
+      if (v > threshold) violatingIndices.push(idx);
+    });
+
+    if (violatingIndices.length === 0) {
+      return {
+        hoursCount: 0,
+        durationStr: "0 Hours",
+        timeRangeStr: "Normal operating band (≤ 243.8 V)",
+        summary: "0 Hours (Within statutory limits)",
+        hasViolation: false
+      };
+    }
+
+    const startIdx = violatingIndices[0];
+    const endIdx = violatingIndices[violatingIndices.length - 1];
+    const hoursCount = violatingIndices.length;
+
+    function format12h(h) {
+      const period = h >= 12 ? 'PM' : 'AM';
+      let hourNum = h % 12;
+      if (hourNum === 0) hourNum = 12;
+      return String(hourNum).padStart(2, '0') + ':00 ' + period;
+    }
+
+    const startTime = format12h(startIdx);
+    const endTime = format12h(endIdx);
+    const durationStr = hoursCount + ' ' + (hoursCount === 1 ? 'Hour' : 'Hours');
+    const timeRangeStr = startTime + ' – ' + endTime;
+    const summary = durationStr + ', ' + timeRangeStr;
+
+    return {
+      hoursCount,
+      durationStr,
+      timeRangeStr,
+      summary,
+      startTime,
+      endTime,
+      hasViolation: true
+    };
+  }
+
+  function updateOvervoltageDisplays(voltageArray = HOURLY_FEEDER_VOLTAGE_BASELINE, isMitigated = false) {
+    const stats = calculateOvervoltageDuration(voltageArray, 243.8);
+
+    // Monitoring Card: Duration and Time Range
+    const stabDurationNum = document.getElementById('stabDurationNum');
+    const stabDurationRange = document.getElementById('stabDurationRange');
+    if (stabDurationNum) {
+      stabDurationNum.textContent = stats.durationStr;
+      stabDurationNum.className = isMitigated ? "stab-num text-green" : "stab-num text-amber";
+    }
+    if (stabDurationRange) {
+      stabDurationRange.textContent = stats.timeRangeStr;
+    }
+
+    // Feeder Voltage Chart Footnote Note
+    const chartVoltageNote = document.getElementById('chartVoltageNote');
+    if (chartVoltageNote) {
+      chartVoltageNote.textContent = isMitigated
+        ? "Duration above limit: 0 Hours (Safely clamped below 243.8 V)"
+        : "Duration above limit: " + stats.durationStr + " (" + stats.timeRangeStr + ")";
+    }
+
+    // Incident Banner details text
+    const bannerDurationText = document.getElementById('bannerDurationText');
+    if (bannerDurationText) {
+      bannerDurationText.textContent = stats.summary;
+    }
+  }
+
   function initUI() {
     // Populate Initial Alert Count
     updateAlertCenter();
+    updateOvervoltageDisplays(HOURLY_FEEDER_VOLTAGE_BASELINE, false);
   }
 
   // Initialize Chart.js Instances with Fallback Safety
@@ -524,9 +602,9 @@
                 afterBody: function (contexts) {
                   const val = contexts[0].parsed.y;
                   if (val > 243.8) {
-                    return `\nâš ï¸ VIOLATION: +${(val - 243.8).toFixed(1)} V over statutory ceiling!`;
+                    return `\n⚠️ VIOLATION: +${(val - 243.8).toFixed(1)} V over statutory ceiling!`;
                   }
-                  return `\nâœ… Normal operating voltage band`;
+                  return `\n✅ Normal operating voltage band`;
                 }
               }
             }
@@ -833,7 +911,7 @@
               <span class="voltage-highlight">244.5 V</span> at 12:00 PM (Statutory Limit: 243.8 V).
             </div>
             <p class="incident-details">
-              Excess solar backfeed (181.61 kWh total export) is causing voltage swelling across Phase R and Phase Y on Chandrasekharpur & Nayapalli laterals. 
+              Excess solar backfeed (181.61 kWh total export) is causing voltage swelling across Phase R and Phase Y on Chandrasekharpur & Nayapalli laterals (Duration above limit: <span id="bannerDurationText">3 Hours, 11:00 AM &ndash; 01:00 PM</span>). 
               Inverter trip risk is elevated on 4 prosumer rooftops.
             </p>
           </div>
@@ -852,6 +930,7 @@
         chartBadge.className = "chip chip-danger";
       }
     }
+    updateOvervoltageDisplays(isMitigated ? HOURLY_FEEDER_VOLTAGE_MITIGATED : HOURLY_FEEDER_VOLTAGE_BASELINE, isMitigated);
   }
 
   // ============================================================================
@@ -907,7 +986,7 @@
 
       showToast(
         'Grid Stability Diagnostic Complete',
-        '3 hours of overvoltage detected on laterals R-08, R-09, R-10. Mitigations required.',
+        `${calculateOvervoltageDuration(HOURLY_FEEDER_VOLTAGE_BASELINE, 243.8).durationStr} of overvoltage detected on laterals R-08, R-09, R-10 (${calculateOvervoltageDuration(HOURLY_FEEDER_VOLTAGE_BASELINE, 243.8).timeRangeStr}). Mitigations required.`,
         'warning'
       );
     }, 900);

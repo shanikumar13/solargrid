@@ -220,7 +220,7 @@ const HOURLY_TIMESTAMPS = [
     "12:00", "12:30", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"
 ];
 
-// Solar Generation in kW: Simulated Actual vs Machine Learning Forecast Model
+// Solar Generation in kW: Simulated Actual vs GHI-based predictive model
 const HOURLY_SOLAR_GENERATION = {
     labels: HOURLY_TIMESTAMPS,
     actualKw:   [ 1.4,  6.8, 16.2, 29.5, 41.2, 50.8, 54.6, 55.8, 52.4, 43.1, 28.9, 14.2,  4.1,  0.4 ],
@@ -328,7 +328,7 @@ const ABOUT_PROJECT_CONTENT = {
         },
         {
             heading: "Core Objectives & Architecture",
-            body: "This system provides a four-tier solution: (1) Machine learning solar irradiance and generation forecasting (incorporating Bay of Bengal coastal monsoon dynamics), (2) Real-time quasi-dynamic load flow and reverse injection tracking, (3) Automated overvoltage violation alerting, and (4) Smart mitigation dispatching (BESS charging, Smart Inverter Volt-VAR autonomous droop, and prosumer demand response)."
+            body: "This system provides a four-tier solution: (1) GHI-based predictive solar irradiance and generation forecasting (incorporating Bay of Bengal coastal monsoon dynamics), (2) Real-time quasi-dynamic load flow and reverse injection tracking, (3) Automated overvoltage violation alerting, and (4) Smart mitigation dispatching (BESS charging, Smart Inverter Volt-VAR autonomous droop, and prosumer demand response)."
         },
         {
             heading: "Mathematical Framework & Grid Code Standards",
