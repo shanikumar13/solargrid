@@ -1,5 +1,5 @@
-/**
- * SolarGrid AI — Energy Systems Prototype Controller & Physics Model
+﻿/**
+ * SolarGrid AI â€” Energy Systems Prototype Controller & Physics Model
  * Project: Rooftop Solar Forecast & Grid Injection Variability Management System
  * Location: Bhubaneswar Urban Cluster A (Feeder DT-08, Patia / Chandrasekharpur / Nayapalli)
  * 
@@ -9,13 +9,13 @@
  * 1. Hourly PV Generation Model:
  *    P_pv(t) = Capacity_kW * Irradiance_Factor(t) * Temp_Derate(t) * Cloud_Factor(t)
  *    - Irradiance_Factor(t) follows a normalized bell curve between 06:00 and 18:00 IST.
- *    - Temp_Derate = 1 - 0.004 * (T_cell - 25°C) ≈ 0.91 at peak noon in Bhubaneswar.
+ *    - Temp_Derate = 1 - 0.004 * (T_cell - 25Â°C) â‰ˆ 0.91 at peak noon in Bhubaneswar.
  *    - Total daily cluster generation sums to exactly 330.90 kWh across the 10 rooftops.
  * 
  * 2. Feeder Reverse Injection & Voltage Rise Model:
  *    P_net(t) = P_pv(t) - P_load(t)
  *    - For single-phase / 3-phase low voltage radial lines:
- *      ΔV ≈ (R * P_net + X * Q_net) / V_nominal
+ *      Î”V â‰ˆ (R * P_net + X * Q_net) / V_nominal
  *    - For unmitigated baseline (Q = 0), voltage climbs as net reverse power backfeeds
  *      the 11kV distribution transformer.
  *    - Model scaling constant k = 0.365 V/kW gives a baseline peak of exactly 244.5 V at 12:00 PM,
@@ -284,24 +284,24 @@
   const SCENARIOS_BY_DATE = {
     "2026-11-30": {
       condition: "Clear Sky / Strong Insolation",
-      ghi: "825 W/m² (Peak Noon)",
-      temp: "32.4 °C / 46.8 °C",
+      ghi: "825 W/mÂ² (Peak Noon)",
+      temp: "32.4 Â°C / 46.8 Â°C",
       cloudFactor: 1.0,
       genMultiplier: 1.0,
       riskLevel: "HIGH"
     },
     "2026-12-01": {
       condition: "Partly Cloudy / Intermittent Cirrus",
-      ghi: "710 W/m² (Midday Dip)",
-      temp: "30.1 °C / 42.5 °C",
+      ghi: "710 W/mÂ² (Midday Dip)",
+      temp: "30.1 Â°C / 42.5 Â°C",
       cloudFactor: 0.88,
       genMultiplier: 0.89,
       riskLevel: "MEDIUM"
     },
     "2026-12-02": {
       condition: "Monsoon Coastal Cloud Cover",
-      ghi: "460 W/m² (Diffused)",
-      temp: "27.8 °C / 36.2 °C",
+      ghi: "460 W/mÂ² (Diffused)",
+      temp: "27.8 Â°C / 36.2 Â°C",
       cloudFactor: 0.58,
       genMultiplier: 0.60,
       riskLevel: "LOW"
@@ -338,6 +338,7 @@
   // ============================================================================
 
   document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     initUI();
     initCharts();
     renderRooftopTable();
@@ -514,9 +515,9 @@
                 afterBody: function (contexts) {
                   const val = contexts[0].parsed.y;
                   if (val > 243.8) {
-                    return `\n⚠️ VIOLATION: +${(val - 243.8).toFixed(1)} V over statutory ceiling!`;
+                    return `\nâš ï¸ VIOLATION: +${(val - 243.8).toFixed(1)} V over statutory ceiling!`;
                   }
-                  return `\n✅ Normal operating voltage band`;
+                  return `\nâœ… Normal operating voltage band`;
                 }
               }
             }
@@ -1245,4 +1246,94 @@
     });
   }
 
+
+  // ============================================================================
+  // THEME MANAGEMENT (NIGHT MODE / LIGHT MODE)
+  // ============================================================================
+  function initTheme() {
+    const savedTheme = localStorage.getItem('solarGrid_theme') || 
+      (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme, false);
+
+    const toggleBtn = document.getElementById('btnThemeToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(newTheme, true);
+      });
+    }
+
+    // Keyboard shortcut Shift + D for quick toggling
+    window.addEventListener('keydown', (e) => {
+      if (e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+      }
+    });
+  }
+
+  function applyTheme(theme, showToastNotification) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.body.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('solarGrid_theme', theme);
+    } catch (e) {}
+
+    const toggleText = document.getElementById('themeToggleText');
+    const moonIcon = document.querySelector('.theme-icon-moon');
+    const sunIcon = document.querySelector('.theme-icon-sun');
+
+    if (theme === 'dark') {
+      if (toggleText) toggleText.textContent = 'Light Mode';
+      if (moonIcon) moonIcon.style.display = 'none';
+      if (sunIcon) sunIcon.style.display = 'inline-block';
+    } else {
+      if (toggleText) toggleText.textContent = 'Night Mode';
+      if (moonIcon) moonIcon.style.display = 'inline-block';
+      if (sunIcon) sunIcon.style.display = 'none';
+    }
+
+    updateChartsForTheme(theme);
+
+    if (showToastNotification && typeof showToast === 'function') {
+      showToast(
+        theme === 'dark' ? 'Night Mode Activated' : 'Light Mode Activated',
+        theme === 'dark' ? 'Switched to high-contrast dark control-room theme.' : 'Switched to clean daytime monitoring theme.',
+        'info'
+      );
+    }
+  }
+
+  function updateChartsForTheme(theme) {
+    if (typeof Chart === 'undefined') return;
+    const isDark = theme === 'dark';
+    const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(11, 31, 58, 0.06)';
+    const tickColor = isDark ? '#94A3B8' : '#64748B';
+    const titleColor = isDark ? '#CBD5E1' : '#334155';
+
+    Chart.defaults.color = tickColor;
+    Chart.defaults.borderColor = gridColor;
+
+    if (state && state.charts) {
+      const chartList = [state.charts.solar, state.charts.voltage, state.charts.injection];
+      chartList.forEach(chart => {
+        if (!chart) return;
+        if (chart.options && chart.options.scales) {
+          Object.keys(chart.options.scales).forEach(k => {
+            const scale = chart.options.scales[k];
+            if (scale.grid) scale.grid.color = gridColor;
+            if (scale.ticks) scale.ticks.color = tickColor;
+            if (scale.title) scale.title.color = titleColor;
+          });
+          if (chart.options.plugins && chart.options.plugins.legend && chart.options.plugins.legend.labels) {
+            chart.options.plugins.legend.labels.color = isDark ? '#E2E8F0' : '#1E293B';
+          }
+          chart.update();
+        }
+      });
+    }
+  }
+
 })();
+

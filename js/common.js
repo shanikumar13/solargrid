@@ -1,5 +1,5 @@
-/**
- * SolarGrid AI — Shared Common Controller
+﻿/**
+ * SolarGrid AI â€” Shared Common Controller
  * Provides shared navbar active state, simulation date persistence (localStorage),
  * toast alerts, notifications drawer, and demo story walkthrough.
  */
@@ -204,6 +204,7 @@
 
   // --- 7. Initialization on DOMContentLoaded ---
   document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     highlightActiveNavLink();
     initNotifications();
     initMobileMenu();
@@ -222,6 +223,85 @@
   });
 
   // Export functions to window
+  
+  // --- 8. Theme Management (Night Mode / Light Mode) ---
+  function initTheme() {
+    const savedTheme = localStorage.getItem('solarGrid_theme') || 
+      (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme, false);
+
+    const toggleBtn = document.getElementById('btnThemeToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(newTheme, true);
+      });
+    }
+
+    // Keyboard shortcut Shift + D for quick toggling
+    window.addEventListener('keydown', (e) => {
+      if (e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+      }
+    });
+  }
+
+  function applyTheme(theme, showToastNotification) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.body.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('solarGrid_theme', theme);
+    } catch (e) {}
+
+    const toggleText = document.getElementById('themeToggleText');
+    const moonIcon = document.querySelector('.theme-icon-moon');
+    const sunIcon = document.querySelector('.theme-icon-sun');
+
+    if (theme === 'dark') {
+      if (toggleText) toggleText.textContent = 'Light Mode';
+      if (moonIcon) moonIcon.style.display = 'none';
+      if (sunIcon) sunIcon.style.display = 'inline-block';
+    } else {
+      if (toggleText) toggleText.textContent = 'Night Mode';
+      if (moonIcon) moonIcon.style.display = 'inline-block';
+      if (sunIcon) sunIcon.style.display = 'none';
+    }
+
+    if (typeof Chart !== 'undefined' && Chart.instances) {
+      const isDark = theme === 'dark';
+      const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(11, 31, 58, 0.06)';
+      const tickColor = isDark ? '#94A3B8' : '#64748B';
+      const titleColor = isDark ? '#CBD5E1' : '#334155';
+
+      Chart.defaults.color = tickColor;
+      Chart.defaults.borderColor = gridColor;
+
+      Object.values(Chart.instances).forEach(chart => {
+        if (!chart || !chart.options || !chart.options.scales) return;
+        Object.keys(chart.options.scales).forEach(k => {
+          const scale = chart.options.scales[k];
+          if (scale.grid) scale.grid.color = gridColor;
+          if (scale.ticks) scale.ticks.color = tickColor;
+          if (scale.title) scale.title.color = titleColor;
+        });
+        if (chart.options.plugins && chart.options.plugins.legend && chart.options.plugins.legend.labels) {
+          chart.options.plugins.legend.labels.color = isDark ? '#E2E8F0' : '#1E293B';
+        }
+        chart.update();
+      });
+    }
+
+    if (showToastNotification && typeof window.showToast === 'function') {
+      window.showToast(
+        theme === 'dark' ? 'Night Mode Activated' : 'Light Mode Activated',
+        theme === 'dark' ? 'Switched to high-contrast dark control-room theme.' : 'Switched to clean daytime monitoring theme.',
+        'info'
+      );
+    }
+  }
+
   window.SolarGridCommon = {
     getSimulationDate,
     setSimulationDate,
@@ -229,3 +309,4 @@
   };
 
 })();
+

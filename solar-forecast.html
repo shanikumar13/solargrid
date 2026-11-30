@@ -1,13 +1,24 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solar Forecast — SolarGrid AI | Bhubaneswar Urban Feeder DT-08</title>
+  <title>Solar Forecast â€” SolarGrid AI | Bhubaneswar Urban Feeder DT-08</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Early Theme Detection -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('solarGrid_theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 </head>
 <body class="page-body">
 
@@ -54,6 +65,25 @@
         <button type="button" class="btn-demo-mode" id="demoStoryBtn" title="Launch Hackathon Demo Tour">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
           <span>Demo Story</span>
+        </button>
+
+        <!-- Theme Toggle: Light / Night Mode -->
+        <button type="button" class="btn-theme-toggle" id="btnThemeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle Night Mode">
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="themeToggleText">Night Mode</span>
         </button>
 
         <button type="button" class="btn-alert-bell" id="notifBellBtn" aria-label="View Feeder Alerts">
@@ -164,7 +194,7 @@
           </div>
           <div>
             <span class="weather-label">Global Horiz. Irradiance (GHI)</span>
-            <div class="weather-val fw-bold" id="weatherGHI">825 W/m² (Peak Noon)</div>
+            <div class="weather-val fw-bold" id="weatherGHI">825 W/mÂ² (Peak Noon)</div>
           </div>
         </div>
 
@@ -174,7 +204,7 @@
           </div>
           <div>
             <span class="weather-label">Ambient / Cell Temp</span>
-            <div class="weather-val" id="weatherTemp">32.4 °C / 46.8 °C</div>
+            <div class="weather-val" id="weatherTemp">32.4 Â°C / 46.8 Â°C</div>
           </div>
         </div>
 
@@ -194,7 +224,7 @@
     <div class="card p-4 mb-4 border-success d-none" id="forecastResultBox">
       <div class="d-flex align-items-center justify-content-between mb-3">
         <div class="d-flex align-items-center gap-2">
-          <span class="status-chip status-normal"><span>●</span> Model Converged</span>
+          <span class="status-chip status-normal"><span>â—</span> Model Converged</span>
           <h3 class="mb-0 fs-5">Solar Forecast Calculation Results (24-Hour Horizon)</h3>
         </div>
         <span class="badge bg-light text-dark border">Ensemble LSTM + XGBoost</span>
@@ -296,3 +326,4 @@
   <script src="js/solar-forecast.js"></script>
 </body>
 </html>
+
