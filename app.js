@@ -344,6 +344,14 @@
     renderRooftopTable();
     updateUIForCurrentDate(state.currentDate);
     setupEventListeners();
+    // Immediate Chart Resize on Window Resize
+    window.addEventListener('resize', () => {
+      if (state && state.charts) {
+        [state.charts.solar, state.charts.voltage, state.charts.injection].forEach(c => {
+          if (c) c.resize();
+        });
+      }
+    });
     triggerKpiCountUp();
   });
 
@@ -360,7 +368,8 @@
     }
 
     Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
-    Chart.defaults.color = '#64748B';
+    Chart.defaults.color = '#1e293b';
+    Chart.defaults.font.size = 12;
     Chart.defaults.borderColor = '#E2E8F0';
 
     // 1. Solar Generation & Forecast Chart
@@ -1309,8 +1318,8 @@
     if (typeof Chart === 'undefined') return;
     const isDark = theme === 'dark';
     const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(11, 31, 58, 0.06)';
-    const tickColor = isDark ? '#94A3B8' : '#64748B';
-    const titleColor = isDark ? '#CBD5E1' : '#334155';
+    const tickColor = isDark ? '#E2E8F0' : '#1e293b';
+    const titleColor = isDark ? '#FFFFFF' : '#0f172a';
 
     Chart.defaults.color = tickColor;
     Chart.defaults.borderColor = gridColor;
@@ -1336,4 +1345,5 @@
   }
 
 })();
+
 
